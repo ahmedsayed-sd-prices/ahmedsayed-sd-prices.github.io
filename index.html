@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التطبيقات</title>
+<meta name="theme-color" content="#14654a">
+<style>
+  :root {
+    --green: #14654a;
+    --ink: #1d2a24;
+    --muted: #6b7770;
+    --line: #e2e0d6;
+    --card: #ffffff;
+    --bg: #f4f3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 40px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  a.app {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(20, 40, 30, .05);
+  }
+  a.app:active { transform: scale(.99); }
+  a.app span.arrow { color: var(--green); font-weight: 700; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13.5px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>التطبيقات</h1>
+  <p class="sub">اضغط على أي تطبيق لفتحه.</p>
+  <ul>
+    <li><a class="app" href="/dukkani/">دكاني — إدارة الدكان<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/shahada/">مراجعة الشهادة<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/english-tutor/">مدرّس الإنجليزي<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/sudan-prices/">أسعار اليوم<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/weather-sd/">الطقس والزراعة<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/sd-gov-guide/">دليلك الحكومي<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/solar/">حاسبة الطاقة الشمسية<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/hemayat-alqroosh/">حماية القروش<span class="arrow">‹</span></a></li>
+    <li><a class="app" href="/sari3/">سريع<span class="arrow">‹</span></a></li>
+  </ul>
+  <footer>صفحة التطبيقات</footer>
+</div>
+</body>
+</html>
