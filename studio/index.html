@@ -33,7 +33,7 @@
 <script>
 (function () {
   var v = document.getElementById('v'), st = document.getElementById('st');
-  var parts = ['parts/p1.b64', 'parts/p2.b64'];
+  var parts = ['../parts/p1.b64', '../parts/p2.b64'];
   function grab(u) { return fetch(u, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
   Promise.all(parts.map(grab)).then(function (t) {
     var s = (t[0] + t[1]).replace(/\s+/g, '');
