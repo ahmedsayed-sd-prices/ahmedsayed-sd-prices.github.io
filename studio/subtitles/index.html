@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو — ترجمة وسيرتايتل</title>
+<style>
+  :root { --bg:#0d1b3d; --ink:#f5f7fb; --muted:#9aa6c4; --accent:#f5c542; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #16294f 0%, #0d1b3d 60%);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:20px; min-height:100vh; -webkit-text-size-adjust:100%;
+  }
+  .stage {
+    width:min(92vw, 420px); aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+    background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  video { width:100%; height:100%; display:block; background:#000; }
+  .cap { margin:0; font-size:14px; color:var(--muted); text-align:center; min-height:21px; }
+  #retry {
+    display:inline-block; border:0; cursor:pointer; border-radius:12px;
+    padding:11px 26px; font:inherit; font-size:15px; font-weight:600;
+    background:var(--accent); color:#0d1b3d;
+  }
+  #retry[hidden] { display:none; }
+  .bar { width:min(92vw, 420px); height:3px; border-radius:3px; background:linear-gradient(90deg, var(--accent), transparent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" x-webkit-airplay="deny"></video>
+  </div>
+  <p class="cap" id="st">جارٍ تحميل الفيديو…</p>
+  <button id="retry" type="button" hidden>إعادة المحاولة</button>
+  <div class="bar"></div>
+<script>
+(function () {
+  var v = document.getElementById('v'), st = document.getElementById('st'), btn = document.getElementById('retry');
+  var parts = ['../../parts/sb00.b64', '../../parts/sb01.b64', '../../parts/sb02.b64', '../../parts/sb03.b64', '../../parts/sb04.b64', '../../parts/sb05.b64', '../../parts/sb06.b64', '../../parts/sb07.b64', '../../parts/sb08.b64', '../../parts/sb09.b64', '../../parts/sb10.b64', '../../parts/sb11.b64', '../../parts/sb12.b64', '../../parts/sb13.b64', '../../parts/sb14.b64', '../../parts/sb15.b64', '../../parts/sb16.b64', '../../parts/sb17.b64', '../../parts/sb18.b64', '../../parts/sb19.b64', '../../parts/sb20.b64', '../../parts/sb21.b64', '../../parts/sb22.b64', '../../parts/sb23.b64', '../../parts/sb24.b64', '../../parts/sb25.b64', '../../parts/sb26.b64'];
+  var MAX = 3;
+  function grab(u) {
+    return fetch(u, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+  }
+  function fail() {
+    st.textContent = 'تعذر تحميل الفيديو. الاتصال ممكن يكون ضعيف، جرّب تاني.';
+    btn.hidden = false;
+  }
+  function load(n) {
+    n = n || 1;
+    btn.hidden = true;
+    st.textContent = (n === 1) ? 'جارٍ تحميل الفيديو…' : 'بنحاول تاني…';
+    Promise.all(parts.map(grab)).then(function (t) {
+      var s = t.join('').replace(/\s+/g, '');
+      var bin = atob(s), N = bin.length, u8 = new Uint8Array(N);
+      for (var i = 0; i < N; i++) u8[i] = bin.charCodeAt(i);
+      v.src = URL.createObjectURL(new Blob([u8], { type: 'video/mp4' }));
+      v.load();
+    }).catch(function () {
+      if (n < MAX) { setTimeout(function () { load(n + 1); }, 1200 * n); }
+      else { fail(); }
+    });
+  }
+  v.addEventListener('loadedmetadata', function () { st.textContent = 'ترجمة وسيرتايتل — 24 ثانية'; });
+  v.addEventListener('error', function () { if (v.getAttribute('src') && btn.hidden) fail(); });
+  btn.addEventListener('click', function () {
+    v.removeAttribute('src');
+    v.load();
+    load(1);
+  });
+  load(1);
+})();
+</script>
+</body>
+</html>
