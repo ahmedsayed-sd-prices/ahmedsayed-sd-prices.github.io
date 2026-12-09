@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسعار اليوم — تنزيل</title>
+<style>
+  :root { --bg:#0d1b3d; --ink:#f5f7fb; --muted:#9aa6c4; --accent:#f5c542; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #16294f 0%, #0d1b3d 60%);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; padding:20px; min-height:100vh; -webkit-text-size-adjust:100%;
+  }
+  .stage {
+    width:min(92vw, 380px); aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+    background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  video { width:100%; height:100%; display:block; background:#000; }
+  h1 { margin:2px 0 0; font-size:20px; font-weight:700; text-align:center; }
+  .status { margin:0; font-size:15px; color:var(--accent); text-align:center; min-height:22px; }
+  #btn {
+    display:inline-block; border:0; cursor:pointer; border-radius:12px;
+    padding:12px 34px; font:inherit; font-size:16px; font-weight:700;
+    background:var(--accent); color:#0d1b3d;
+  }
+  .meta { margin:0; font-size:13px; color:var(--muted); text-align:center; }
+  .note { margin:0; font-size:13px; color:var(--muted); text-align:center; max-width:min(92vw,420px); line-height:1.6; }
+  .bar { width:min(92vw, 420px); height:3px; border-radius:3px; background:linear-gradient(90deg, var(--accent), transparent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" x-webkit-airplay="deny"></video>
+  </div>
+  <h1>أسعار اليوم</h1>
+  <p class="status" id="dl">جاري التنزيل...</p>
+  <button id="btn" type="button">تنزيل</button>
+  <p class="meta">الإصدار 1.1 · 17 كيلوبايت · تطبيق أندرويد</p>
+  <p class="note">التطبيق بيفتح أسعار اليوم من الإنترنت، فلازم يكون عندك اتصال.</p>
+  <p class="note">أول مرة بتثبّت: أندرويد بيطلب تسمح «بالتثبيت من مصادر غير معروفة»، وPlay Protect ممكن يحذّر.</p>
+  <div class="bar"></div>
+<script>
+(function () {
+  var v = document.getElementById('v'), st = document.getElementById('dl'), btn = document.getElementById('btn');
+  var vparts = ['../../parts/pw00.b64', '../../parts/pw01.b64', '../../parts/pw02.b64', '../../parts/pw03.b64', '../../parts/pw04.b64', '../../parts/pw05.b64', '../../parts/pw06.b64', '../../parts/pw07.b64', '../../parts/pw08.b64'];
+  var APK_URL = 'https://ahmedsayed-sd-prices.github.io/sudan-prices/app/asaar-alyoum.apk';
+  var APK_NAME = 'asaar-alyoum.apk';
+
+  function grab(u) {
+    return fetch(u, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+  }
+  function download() {
+    var a = document.createElement('a');
+    a.href = APK_URL;
+    a.download = APK_NAME;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    st.textContent = 'لو ما بدأ التنزيل، اضغط «تنزيل».';
+  }
+  function loadVideo(n) {
+    n = n || 1;
+    Promise.all(vparts.map(grab)).then(function (t) {
+      var s = t.join('').replace(/\s+/g, '');
+      var bin = atob(s), N = bin.length, u8 = new Uint8Array(N);
+      for (var i = 0; i < N; i++) u8[i] = bin.charCodeAt(i);
+      v.src = URL.createObjectURL(new Blob([u8], { type: 'video/mp4' }));
+      v.load();
+    }).catch(function () {
+      if (n < 3) setTimeout(function () { loadVideo(n + 1); }, 1200 * n);
+    });
+  }
+  btn.addEventListener('click', download);
+  loadVideo(1);
+  setTimeout(download, 700);
+})();
+</script>
+</body>
+</html>
