@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليلك الحكومي — تنزيل</title>
+<style>
+  :root { --bg:#0d1b3d; --ink:#f5f7fb; --muted:#9aa6c4; --accent:#f5c542; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #16294f 0%, #0d1b3d 60%);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; padding:20px; min-height:100vh; -webkit-text-size-adjust:100%;
+  }
+  .stage {
+    width:min(92vw, 380px); aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+    background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  video { width:100%; height:100%; display:block; background:#000; }
+  h1 { margin:2px 0 0; font-size:20px; font-weight:700; text-align:center; }
+  .status { margin:0; font-size:15px; color:var(--accent); text-align:center; min-height:22px; }
+  #btn {
+    display:inline-block; border:0; cursor:pointer; border-radius:12px;
+    padding:12px 34px; font:inherit; font-size:16px; font-weight:700;
+    background:var(--accent); color:#0d1b3d;
+  }
+  .meta { margin:0; font-size:13px; color:var(--muted); text-align:center; }
+  .note { margin:0; font-size:13px; color:var(--muted); text-align:center; max-width:min(92vw,420px); line-height:1.6; }
+  .bar { width:min(92vw, 420px); height:3px; border-radius:3px; background:linear-gradient(90deg, var(--accent), transparent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" x-webkit-airplay="deny"></video>
+  </div>
+  <h1>دليلك الحكومي</h1>
+  <p class="status" id="dl">جاري التنزيل...</p>
+  <button id="btn" type="button">تنزيل</button>
+  <p class="meta">الإصدار 1.0 · 37 كيلوبايت · تطبيق أندرويد</p>
+  <p class="note">التطبيق بيفتح دليل الحكومة من الإنترنت، فلازم يكون عندك اتصال.</p>
+  <p class="note">أول مرة بتثبّت: أندرويد بيطلب تسمح «بالتثبيت من مصادر غير معروفة»، وPlay Protect ممكن يحذّر.</p>
+  <div class="bar"></div>
+<script>
+(function () {
+  var v = document.getElementById('v'), st = document.getElementById('dl'), btn = document.getElementById('btn');
+  var vparts = ['../../parts/gv00.b64', '../../parts/gv01.b64', '../../parts/gv02.b64', '../../parts/gv03.b64', '../../parts/gv04.b64', '../../parts/gv05.b64', '../../parts/gv06.b64'];
+  var aparts = ['../../parts/dg00.b64'];
+  var APK_NAME = 'Dalilak-Government-Guide-v1.0.apk';
+  var apkUrl = null;
+
+  function grab(u) {
+    return fetch(u, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+  }
+  function toBlob(texts, type) {
+    var s = texts.join('').replace(/\s+/g, '');
+    var bin = atob(s), N = bin.length, u8 = new Uint8Array(N);
+    for (var i = 0; i < N; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: type });
+  }
+  function download() {
+    if (!apkUrl) return;
+    var a = document.createElement('a');
+    a.href = apkUrl;
+    a.download = APK_NAME;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    st.textContent = 'لو ما بدأ التنزيل، اضغط «تنزيل».';
+  }
+  function loadVideo(n) {
+    n = n || 1;
+    Promise.all(vparts.map(grab)).then(function (t) {
+      v.src = URL.createObjectURL(toBlob(t, 'video/mp4'));
+      v.load();
+    }).catch(function () {
+      if (n < 3) setTimeout(function () { loadVideo(n + 1); }, 1200 * n);
+    });
+  }
+  function loadApk(n) {
+    n = n || 1;
+    Promise.all(aparts.map(grab)).then(function (t) {
+      apkUrl = URL.createObjectURL(toBlob(t, 'application/vnd.android.package-archive'));
+      download();
+    }).catch(function () {
+      if (n < 3) { setTimeout(function () { loadApk(n + 1); }, 1200 * n); }
+      else { st.textContent = 'تعذر تجهيز الملف. الاتصال ممكن يكون ضعيف، اضغط «تنزيل» للتجربة.'; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (apkUrl) { download(); }
+    else { st.textContent = 'جاري التنزيل...'; loadApk(1); }
+  });
+  loadVideo(1);
+  loadApk(1);
+})();
+</script>
+</body>
+</html>
