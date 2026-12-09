@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو — عرض</title>
+<style>
+  :root { --bg:#0d1b3d; --ink:#f5f7fb; --muted:#9aa6c4; --accent:#f5c542; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #16294f 0%, #0d1b3d 60%);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:20px; min-height:100vh; -webkit-text-size-adjust:100%;
+  }
+  .stage {
+    width:min(92vw, 420px); aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+    background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  video { width:100%; height:100%; display:block; background:#000; }
+  .cap { margin:0; font-size:14px; color:var(--muted); text-align:center; min-height:21px; }
+  .bar { width:min(92vw, 420px); height:3px; border-radius:3px; background:linear-gradient(90deg, var(--accent), transparent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" x-webkit-airplay="deny"></video>
+  </div>
+  <p class="cap" id="st">جارٍ تحميل الفيديو…</p>
+  <div class="bar"></div>
+<script>
+(function () {
+  var v = document.getElementById('v'), st = document.getElementById('st');
+  var parts = ['../../parts/mo00.b64', '../../parts/mo01.b64', '../../parts/mo02.b64', '../../parts/mo03.b64', '../../parts/mo04.b64', '../../parts/mo05.b64', '../../parts/mo06.b64', '../../parts/mo07.b64', '../../parts/mo08.b64', '../../parts/mo09.b64', '../../parts/mo10.b64', '../../parts/mo11.b64', '../../parts/mo12.b64', '../../parts/mo13.b64', '../../parts/mo14.b64', '../../parts/mo15.b64', '../../parts/mo16.b64', '../../parts/mo17.b64', '../../parts/mo18.b64', '../../parts/mo19.b64', '../../parts/mo20.b64', '../../parts/mo21.b64', '../../parts/mo22.b64', '../../parts/mo23.b64', '../../parts/mo24.b64', '../../parts/mo25.b64', '../../parts/mo26.b64', '../../parts/mo27.b64', '../../parts/mo28.b64', '../../parts/mo29.b64', '../../parts/mo30.b64', '../../parts/mo31.b64'];
+  function grab(u) { return fetch(u, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  Promise.all(parts.map(grab)).then(function (t) {
+    var s = t.join('').replace(/\s+/g, '');
+    var bin = atob(s), n = bin.length, u8 = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+    v.src = URL.createObjectURL(new Blob([u8], { type: 'video/mp4' }));
+    v.addEventListener('loadedmetadata', function () { st.textContent = 'موشن — ' + Math.round(v.duration) + ' ثانية'; });
+    v.addEventListener('error', function () { st.textContent = 'تعذر تشغيل الفيديو'; });
+  }).catch(function () { st.textContent = 'تعذر تحميل الفيديو'; });
+})();
+</script>
+</body>
+</html>
