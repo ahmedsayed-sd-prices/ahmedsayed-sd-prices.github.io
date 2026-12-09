@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدرّس الإنجليزي — تنزيل</title>
+<style>
+  :root { --bg:#0d1b3d; --ink:#f5f7fb; --muted:#9aa6c4; --accent:#f5c542; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #16294f 0%, #0d1b3d 60%);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; padding:20px; min-height:100vh; -webkit-text-size-adjust:100%;
+  }
+  .stage {
+    width:min(92vw, 380px); aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+    background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  video { width:100%; height:100%; display:block; background:#000; }
+  h1 { margin:2px 0 0; font-size:20px; font-weight:700; text-align:center; }
+  .status { margin:0; font-size:15px; color:var(--accent); text-align:center; min-height:22px; }
+  #btn {
+    display:inline-block; border:0; cursor:pointer; border-radius:12px;
+    padding:12px 34px; font:inherit; font-size:16px; font-weight:700;
+    background:var(--accent); color:#0d1b3d;
+  }
+  .meta { margin:0; font-size:13px; color:var(--muted); text-align:center; }
+  .note { margin:0; font-size:13px; color:var(--muted); text-align:center; max-width:min(92vw,420px); line-height:1.6; }
+  .bar { width:min(92vw, 420px); height:3px; border-radius:3px; background:linear-gradient(90deg, var(--accent), transparent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" x-webkit-airplay="deny"></video>
+  </div>
+  <h1>مدرّس الإنجليزي</h1>
+  <p class="status" id="dl">جاري التنزيل...</p>
+  <button id="btn" type="button">تنزيل</button>
+  <p class="meta">الإصدار 3.6 · 7.9 ميجابايت · تطبيق أندرويد</p>
+  <p class="note">التطبيق بيشتغل بدون إنترنت: الدروس والصوت جوّه الملف.</p>
+  <p class="note">أول مرة بتثبّت: أندرويد بيطلب تسمح «بالتثبيت من مصادر غير معروفة»، وPlay Protect ممكن يحذّر.</p>
+  <div class="bar"></div>
+<script>
+(function () {
+  var v = document.getElementById('v'), st = document.getElementById('dl'), btn = document.getElementById('btn');
+  var vparts = ['../../parts/en00.b64', '../../parts/en01.b64', '../../parts/en02.b64', '../../parts/en03.b64', '../../parts/en04.b64', '../../parts/en05.b64', '../../parts/en06.b64'];
+  var aparts = ['../../parts/et00.b64', '../../parts/et01.b64', '../../parts/et02.b64', '../../parts/et03.b64', '../../parts/et04.b64', '../../parts/et05.b64', '../../parts/et06.b64', '../../parts/et07.b64', '../../parts/et08.b64', '../../parts/et09.b64', '../../parts/et10.b64', '../../parts/et11.b64', '../../parts/et12.b64', '../../parts/et13.b64', '../../parts/et14.b64', '../../parts/et15.b64', '../../parts/et16.b64', '../../parts/et17.b64', '../../parts/et18.b64', '../../parts/et19.b64', '../../parts/et20.b64', '../../parts/et21.b64', '../../parts/et22.b64', '../../parts/et23.b64', '../../parts/et24.b64', '../../parts/et25.b64', '../../parts/et26.b64', '../../parts/et27.b64', '../../parts/et28.b64', '../../parts/et29.b64', '../../parts/et30.b64', '../../parts/et31.b64', '../../parts/et32.b64', '../../parts/et33.b64', '../../parts/et34.b64', '../../parts/et35.b64', '../../parts/et36.b64', '../../parts/et37.b64', '../../parts/et38.b64', '../../parts/et39.b64', '../../parts/et40.b64', '../../parts/et41.b64', '../../parts/et42.b64', '../../parts/et43.b64', '../../parts/et44.b64', '../../parts/et45.b64', '../../parts/et46.b64', '../../parts/et47.b64', '../../parts/et48.b64', '../../parts/et49.b64'];
+  var APK_NAME = 'english-tutor-3.6.apk';
+  var apkUrl = null;
+
+  function grab(u) {
+    return fetch(u, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+  }
+  function toBlob(texts, type) {
+    var s = texts.join('').replace(/\s+/g, '');
+    var bin = atob(s), N = bin.length, u8 = new Uint8Array(N);
+    for (var i = 0; i < N; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: type });
+  }
+  function download() {
+    if (!apkUrl) return;
+    var a = document.createElement('a');
+    a.href = apkUrl;
+    a.download = APK_NAME;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    st.textContent = 'لو ما بدأ التنزيل، اضغط «تنزيل».';
+  }
+  function loadVideo(n) {
+    n = n || 1;
+    Promise.all(vparts.map(grab)).then(function (t) {
+      v.src = URL.createObjectURL(toBlob(t, 'video/mp4'));
+      v.load();
+    }).catch(function () {
+      if (n < 3) setTimeout(function () { loadVideo(n + 1); }, 1200 * n);
+    });
+  }
+  function loadApk(n) {
+    n = n || 1;
+    st.textContent = 'جاري التنزيل...';
+    Promise.all(aparts.map(grab)).then(function (t) {
+      apkUrl = URL.createObjectURL(toBlob(t, 'application/vnd.android.package-archive'));
+      download();
+    }).catch(function () {
+      if (n < 3) { setTimeout(function () { loadApk(n + 1); }, 1500 * n); }
+      else { st.textContent = 'تعذر تجهيز الملف. الاتصال ممكن يكون ضعيف، اضغط «تنزيل» للتجربة.'; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (apkUrl) { download(); }
+    else { loadApk(1); }
+  });
+  loadVideo(1);
+  loadApk(1);
+})();
+</script>
+</body>
+</html>
