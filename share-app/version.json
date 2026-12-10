@@ -1,8 +1,8 @@
 {
-    "version": "1.18",
-    "versionCode": 22,
-    "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.18/1-share-1.18.apk",
-    "size": 160721,
-    "sha256": "fe4625ba2e7318a012d7e78255685de2475e641f0f3cf976e7dedd930efe8301",
-    "notes": "تحديث 1.18: لا توجد رسالة تحديثات بعد اليوم. كل جديد تحمله علامة صغيرة «جديد» في مكانه، وتختفي عند أول استخدام."
+  "version": "1.19",
+      "versionCode": 23,
+      "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.19/2-share-1.19.apk",
+      "size": 164817,
+      "sha256": "d3d96f2022f7b64e2b1716301a48a7884e12a7ebb859899f256459a2db6c3d8c",
+      "notes": "تحديث 1.19: زر رجوع واحد صحيح، والوصول إلى كل الملفات صار جزءًا من أول فتح، والواجهة أثقل وأوضح، وفي زر ألوان فيه أخضر مناسب للتطبيق."
 }
