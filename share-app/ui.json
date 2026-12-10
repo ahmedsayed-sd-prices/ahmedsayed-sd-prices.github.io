@@ -7,7 +7,6 @@
       {"t": "space", "h": 22},
       {"t": "pill", "text": "جاهز للاستقبال", "code": true},
       {"t": "banner", "text": ""},
-      {"t": "update", "text": "تحديث"},
       {"t": "space", "h": 18},
       {"t": "action", "id": "send", "text": "ابعت ملفات", "size": 19, "h": 22, "filled": true},
       {"t": "hint", "text": "اختار الملفات، وبعدين دوس على اسم التليفون التاني"},
