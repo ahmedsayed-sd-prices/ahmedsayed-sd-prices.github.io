@@ -1,26 +1,10 @@
 {
-  "version": 4,
-  "theme": {"accent": "#22D3EE", "accent2": "#3B82F6"},
-  "badges": [
-    {"id": "tab-apps", "text": "جديد"},
-    {"id": "theme", "text": "جديد"},
-    {"id": "missing", "text": "جديد"}
-  ],
-  "home": {
-    "blocks": [
-      {"t": "brand", "text": "شير", "sub": "انقل ملفاتك بسرعة"},
-      {"t": "space", "h": 22},
-      {"t": "pill", "text": "جاهز للاستقبال", "code": true},
-      {"t": "banner", "text": ""},
-      {"t": "space", "h": 18},
-      {"t": "action", "id": "send", "text": "إرسال", "size": 20, "h": 26, "filled": true},
-      {"t": "hint", "id": "apps", "text": "أرسل تطبيقاً مثبّتاً على جهازك", "size": 12},
-      {"t": "space", "h": 12},
-      {"t": "action", "id": "receive", "text": "استقبال الملفات", "size": 14, "h": 12, "filled": false},
-      {"t": "recent", "title": "آخر ما وصل", "text": "فتح", "h": 22},
-      {"t": "flex"},
-      {"t": "space", "h": 16},
-      {"t": "footer", "text": "شير ", "sub": "اسم جهازك"}
-    ]
-  }
+    "version": 4,
+    "theme": {"accent": "#22D3EE", "accent2": "#3B82F6"},
+    "badges": [
+          {"id": "tab-apps", "text": "جديد"},
+          {"id": "theme", "text": "جديد"},
+          {"id": "missing", "text": "جديد"}
+    ],
+    "home": {"blocks": [{"t": "banner", "text": ""}]}
 }
