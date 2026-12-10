@@ -1,6 +1,8 @@
 {
-  "version": "1.11",
-  "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.11/1-Share-1.11.apk",
-  "size": 127953,
-  "notes": "تحديث 1.11: نفس شغل 1.10 — زرار واحد كبير للإرسال، والاستقبال شغال لوحده، وبعد اختيار الملفات بتروح على طول للتليفون التاني. وصلّحنا كلام «نقطة اتصال» وحجم الملفات."
+  "version": "1.17",
+  "versionCode": 21,
+  "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.17/share-1.17.apk",
+  "size": 156625,
+  "sha256": "1c8df820b1f54931d1737e073dc0fadc1690bdc5ba3606a57292d13663244791",
+  "notes": "تحديث 1.17: زر الرجوع يعود نافذةً نافذة ويخرج من الرئيسية فقط، وشاشة «لا تجد الجهاز؟» صارت شاشة كاملة، وكل الأذونات تُطلب مرة واحدة عند أول فتح، والتطبيق صار أخف في اللمس."
 }
