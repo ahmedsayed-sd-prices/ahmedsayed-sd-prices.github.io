@@ -1,11 +1,22 @@
 {
-  "title": "شير",
-  "subtitle": "انقل ملفاتك لتليفون تاني بسرعة",
-  "pill": "جاهز للاستقبال",
-  "send": "ابعت ملفات",
-  "hint": "اختار الملفات، وبعدين دوس على اسم التليفون التاني",
-  "receive": "استقبل ملفات",
-  "banner": "",
-  "accent": "#22D3EE",
-  "accent2": "#3B82F6"
+  "version": 2,
+  "theme": {"accent": "#22D3EE", "accent2": "#3B82F6"},
+  "home": {
+    "blocks": [
+      {"t": "brand", "text": "شير", "sub": "انقل ملفاتك لتليفون تاني بسرعة"},
+      {"t": "space", "h": 22},
+      {"t": "pill", "text": "جاهز للاستقبال", "code": true},
+      {"t": "banner", "text": ""},
+      {"t": "update", "text": "تحديث"},
+      {"t": "space", "h": 18},
+      {"t": "action", "id": "send", "text": "ابعت ملفات", "size": 19, "h": 22, "filled": true},
+      {"t": "hint", "text": "اختار الملفات، وبعدين دوس على اسم التليفون التاني"},
+      {"t": "space", "h": 12},
+      {"t": "action", "id": "receive", "text": "استقبل ملفات", "size": 17, "h": 17, "filled": false},
+      {"t": "recent", "title": "آخر اللي وصل", "text": "فتح", "h": 22},
+      {"t": "flex"},
+      {"t": "space", "h": 16},
+      {"t": "footer", "text": "شير ", "sub": "اسم تليفوني"}
+    ]
+  }
 }
