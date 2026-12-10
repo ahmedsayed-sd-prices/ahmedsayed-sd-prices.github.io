@@ -1,10 +1,8 @@
 {
-    "version": 4,
-    "theme": {"accent": "#22D3EE", "accent2": "#3B82F6"},
-    "badges": [
-          {"id": "tab-apps", "text": "جديد"},
-          {"id": "theme", "text": "جديد"},
-          {"id": "missing", "text": "جديد"}
-    ],
-    "home": {"blocks": [{"t": "banner", "text": ""}]}
+        "version": 4,
+        "theme": {"accent": "#22D3EE", "accent2": "#3B82F6"},
+        "badges": [
+                    {"id": "theme", "text": "جديد"},
+                    {"id": "missing", "text": "جديد"}
+        ]
 }
