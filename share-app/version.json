@@ -1,8 +1,8 @@
 {
-  "version": "1.19",
-      "versionCode": 23,
-      "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.19/2-share-1.19.apk",
-      "size": 164817,
-      "sha256": "d3d96f2022f7b64e2b1716301a48a7884e12a7ebb859899f256459a2db6c3d8c",
-      "notes": "تحديث 1.19: زر رجوع واحد صحيح، والوصول إلى كل الملفات صار جزءًا من أول فتح، والواجهة أثقل وأوضح، وفي زر ألوان فيه أخضر مناسب للتطبيق."
+    "version": "1.20",
+    "versionCode": 24,
+    "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.20/1-share-1.20.apk",
+    "size": 164817,
+    "sha256": "70256eb503c107d274f0d1d3e9752ab5d189af967152602ba5a3370eb393ed79",
+    "notes": "تحديث 1.20: سجل الأداء صار فيه زر نسخ، وصار يقرأ السجل المحفوظ بعد إعادة الفتح، ويبدأ بسطر يوضح النسخة والجهاز."
 }
