@@ -1,8 +1,8 @@
 {
-  "version": "1.17",
-  "versionCode": 21,
-  "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.17/share-1.17.apk",
-  "size": 156625,
-  "sha256": "1c8df820b1f54931d1737e073dc0fadc1690bdc5ba3606a57292d13663244791",
-  "notes": "تحديث 1.17: زر الرجوع يعود نافذةً نافذة ويخرج من الرئيسية فقط، وشاشة «لا تجد الجهاز؟» صارت شاشة كاملة، وكل الأذونات تُطلب مرة واحدة عند أول فتح، والتطبيق صار أخف في اللمس."
+    "version": "1.18",
+    "versionCode": 22,
+    "url": "https://github.com/ahmedsayed-sd-prices/ahmedsayed-sd-prices.github.io/releases/download/share-1.18/1-share-1.18.apk",
+    "size": 160721,
+    "sha256": "fe4625ba2e7318a012d7e78255685de2475e641f0f3cf976e7dedd930efe8301",
+    "notes": "تحديث 1.18: لا توجد رسالة تحديثات بعد اليوم. كل جديد تحمله علامة صغيرة «جديد» في مكانه، وتختفي عند أول استخدام."
 }
