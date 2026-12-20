@@ -1,6 +1,9 @@
 {
   "schema": 1,
   "packageName": "com.asdigital.share",
-  "version": "4.5",
-  "versionCode": 66
+  "version": "4.9",
+  "versionCode": 67,
+  "size": 443549,
+  "sha256": "faac0052390485edec27f8ce46ee08f35d106bc4807e88729517804302425841",
+  "url": "Share-4.9-session-build67.apk"
 }
